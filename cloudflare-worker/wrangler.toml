@@ -12,7 +12,7 @@ GITHUB_BRANCH = "main"
 [[d1_databases]]
 binding = "DB"
 database_name = "butterflygirl-admin-staging-db"
-database_id = "3e1aa318-e065-4048-9e4f-ea19b7ca6cc0"
+database_id = "13269e97-c832-4a5b-9e56-4c87e8aff04e"
 migrations_dir = "migrations"
 
 # Museum media is stored in a private GitHub repository and streamed through this Worker.
