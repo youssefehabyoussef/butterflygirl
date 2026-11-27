@@ -1,0 +1,45 @@
+/* Reusable UI polish */
+a, button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+::selection {
+    color: #fff;
+    background: rgba(168,85,247,.55);
+}
+
+:focus-visible {
+    outline: 2px solid var(--lavender);
+    outline-offset: 4px;
+}
+
+/* Scroll reveal: sections and cards fade/rise into place the first time
+   they enter the viewport, echoing the loading screen's motion language
+   instead of just appearing. JS toggles .is-visible via IntersectionObserver;
+   without JS (or with it disabled) everything is visible by default. */
+.reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+.reveal-stagger.is-visible > * {
+    transition-delay: calc(var(--reveal-index, 0) * 70ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

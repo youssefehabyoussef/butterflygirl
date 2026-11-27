@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#100b1a">
+    <meta name="description" content="{% block meta_description %}ButterflyGirl — Streamer, Content Creator, YouTuber, and Tech Reviewer. Kick Partner and Riot Partner.{% endblock %}">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ request.base_url }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.base_url }}">
+    <meta property="og:image" content="{{ url_for('static', filename='assets/butterflygirl-home.jpg', _external=True) }}">
+    <meta property="og:image:secure_url" content="{{ url_for('static', filename='assets/butterflygirl-home.jpg', _external=True) }}">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="1200">
+    <meta property="og:image:alt" content="ButterflyGirl portrait with glowing purple butterflies">
+    <meta property="og:title" content="{% block og_title %}ButterflyGirl | Official Space{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Streams, socials, updates, and community links for ButterflyGirl.{% endblock %}">
+    <meta property="og:site_name" content="ButterflyGirl">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{{ url_for('static', filename='assets/butterflygirl-home.jpg', _external=True) }}">
+    <meta name="twitter:title" content="{% block twitter_title %}ButterflyGirl | Official Space{% endblock %}">
+    <meta name="twitter:description" content="{% block twitter_description %}Streams, socials, updates, and community links for ButterflyGirl.{% endblock %}">
+    <title>{% block page_title %}ButterflyGirl | Official Space{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/redesign.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme-egg.css') }}?v=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/loading.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/easter-eggs.css') }}?v=20261118-credits3">
+    {% block extra_css %}{% endblock %}
+</head>
+<body{% if request.args.get("test") in ["offline", "twitch", "kick", "youtube", "tiktok", "multi", "vods"] %} data-test-mode="{{ request.args.get("test") }}"{% endif %}>
+
+    {% if show_loading|default(false) %}
+    <div id="loading-screen" aria-label="ButterflyGirl introduction" aria-live="polite">
+        <div class="loader-stars" aria-hidden="true"></div>
+        <div class="loader-scene" id="loader-stage">
+            <div class="crystal-flight" id="crystal-flight" aria-hidden="true">
+                <img class="crystal-wing crystal-wing-left" src="{{ url_for('static', filename='assets/crystal-butterfly-left.webp') }}" alt="">
+                <img class="crystal-wing crystal-wing-right" src="{{ url_for('static', filename='assets/crystal-butterfly-right.webp') }}" alt="">
+                <img class="crystal-body" src="{{ url_for('static', filename='assets/crystal-butterfly-body.webp') }}" alt="">
+            </div>
+            <div class="crystal-flight crystal-flight-second" id="crystal-flight-second" aria-hidden="true">
+                <img class="crystal-wing crystal-wing-left" src="{{ url_for('static', filename='assets/crystal-butterfly-left.webp') }}" alt="">
+                <img class="crystal-wing crystal-wing-right" src="{{ url_for('static', filename='assets/crystal-butterfly-right.webp') }}" alt="">
+                <img class="crystal-body" src="{{ url_for('static', filename='assets/crystal-butterfly-body.webp') }}" alt="">
+            </div>
+            <h1 class="loader-written-title" id="loader-written-title">BUTTERFLYGIRL</h1>
+            <img class="loader-frame" id="loader-frame" src="{{ url_for('static', filename='assets/crystal-frame.webp') }}" alt="">
+            <div class="loader-identity" id="loader-identity">
+                <h2>BUTTERFLYGIRL</h2>
+                <p class="loader-roles">STREAMER <span>✦</span> CONTENT CREATOR <span>✦</span> YOUTUBER <span>✦</span> TECH REVIEWER</p>
+                <div class="loader-partners"><span>KICK PARTNER</span><i></i><span>RIOT PARTNER</span></div>
+            </div>
+        </div>
+        <div class="loader-curtain loader-curtain-left" id="loader-curtain-left" aria-hidden="true"></div>
+        <div class="loader-curtain loader-curtain-right" id="loader-curtain-right" aria-hidden="true"></div>
+    </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+
+<!-- PALETTE EASTER EGG: type "palette" anywhere outside a text field -->
+<div class="palette-modal" id="palette-modal" hidden aria-hidden="true">
+    <div class="palette-backdrop" data-palette-close></div>
+    <section class="palette-dialog" role="dialog" aria-modal="true" aria-labelledby="palette-title">
+        <button class="palette-close" type="button" data-palette-close aria-label="Close">×</button>
+        <span class="palette-kicker">A SECRET COLOR ROOM</span>
+        <h2 id="palette-title">Choose your atmosphere</h2>
+        <p class="palette-description">Six little worlds, one ButterflyGirl.</p>
+        <div class="palette-grid">
+            <button class="palette-option" type="button" data-theme-choice="dreamy-violet" aria-pressed="false">
+                <span class="palette-swatches"><i></i><i></i><i></i></span><strong>Dreamy Violet</strong><small>Soft purple · Default</small>
+            </button>
+            <button class="palette-option" type="button" data-theme-choice="rose-garden" aria-pressed="false">
+                <span class="palette-swatches"><i></i><i></i><i></i></span><strong>Rose Garden</strong><small>Blush pink · Floral</small>
+            </button>
+            <button class="palette-option" type="button" data-theme-choice="moonlit-ocean" aria-pressed="false">
+                <span class="palette-swatches"><i></i><i></i><i></i></span><strong>Moonlit Ocean</strong><small>Deep blue · Moonlight</small>
+            </button>
+            <button class="palette-option" type="button" data-theme-choice="midnight-spell" aria-pressed="false">
+                <span class="palette-swatches"><i></i><i></i><i></i></span><strong>Midnight Spell</strong><small>Dark plum · Magic</small>
+            </button>
+            <button class="palette-option" type="button" data-theme-choice="enchanted-forest" aria-pressed="false">
+                <span class="palette-swatches"><i></i><i></i><i></i></span><strong>Enchanted Forest</strong><small>Emerald · Enchanted</small>
+            </button>
+            <button class="palette-option" type="button" data-theme-choice="cyber-dream" aria-pressed="false">
+                <span class="palette-swatches"><i></i><i></i><i></i></span><strong>Cyber Dream</strong><small>Neon · Futuristic</small>
+            </button>
+        </div>
+        <div class="palette-footer">
+            <span id="palette-current">Current: Dreamy Violet</span>
+            <span>Saved on this device</span>
+        </div>
+    </section>
+</div>
+
+    <div class="egg-modal" id="egg-modal" hidden aria-hidden="true">
+        <div class="egg-backdrop" data-egg-close></div>
+        <section class="egg-dialog" role="dialog" aria-modal="true" aria-labelledby="egg-title">
+            <button class="egg-close" type="button" data-egg-close aria-label="Close">×</button>
+            <span class="egg-kicker" id="egg-kicker">SECRET DISCOVERED</span>
+            <h2 id="egg-title">You found a butterfly.</h2>
+            <p id="egg-message">There is a little more hidden around here.</p>
+            <div class="egg-media" id="egg-media" hidden></div>
+            <div class="egg-progress" id="egg-progress" hidden></div>
+        </section>
+    </div>
+    <div class="egg-toast" id="egg-toast" role="status" aria-live="polite" hidden>
+        <span class="egg-toast-wing">✦</span><span id="egg-toast-text">Secret discovered.</span>
+    </div>
+    <div class="egg-butterfly-trail" id="egg-butterfly-trail" aria-hidden="true"></div>
+
+    <section class="bg-egg-search" id="bg-egg-search" hidden aria-hidden="true">
+        <form class="bg-egg-search-card" id="bg-egg-search-form" autocomplete="off">
+            <input id="bg-egg-search-input" type="text" maxlength="80" placeholder="Enter a secret code…" aria-label="Easter egg code">
+            <button class="bg-egg-search-button" type="submit">Discover</button>
+            <button class="bg-egg-search-close" id="bg-egg-search-close" type="button" aria-label="Close">×</button>
+        </form>
+        <p class="bg-egg-search-status" id="bg-egg-search-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <script src="{{ url_for('static', filename='js/loading.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/status.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/i18n.js') }}?v=20261105-collab1"></script>
+    <script src="{{ url_for('static', filename='js/role-rotator.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/magic.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/easter-eggs.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/credits-config.js') }}?v=20261118-credits3" defer></script>
+    <script src="{{ url_for('static', filename='js/easter-egg-search.js') }}?v=20261118-credits3" defer></script>
+    <script src="{{ url_for('static', filename='js/palette.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/museum.js') }}" defer></script>
+</body>
+</html>

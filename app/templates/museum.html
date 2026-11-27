@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block page_title %}Secret Museum | ButterflyGirl{% endblock %}
+{% block meta_description %}A little gallery for the art and memories the ButterflyGirl community made.{% endblock %}
+{% block og_title %}Secret Museum | ButterflyGirl{% endblock %}
+{% block og_description %}Community art and memories, gathered in one little gallery.{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/museum-page.css') }}">{% endblock %}
+{% block content %}
+<div class="site-shell museum-page-shell">
+  <header class="site-nav">
+    <a class="nav-brand" href="/"><span class="nav-brand-text">ButterflyGirl</span></a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="/#home" data-i18n="nav.home">Home</a><a href="/#socials" data-i18n="nav.socials">Socials</a><a href="/#streams" data-i18n="nav.live">Live</a><a href="/collaborations" data-i18n="nav.collaborations">Collaborations</a><a class="active" href="/museum" data-i18n="nav.museum">Museum</a><a href="/#about" data-i18n="nav.about">About</a>
+    </nav>
+    <div class="nav-tools"><button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language" title="العربية"><span class="lang-en">AR</span><span class="lang-ar">EN</span></button></div>
+  </header>
+  <main class="museum-main">
+    <section class="museum-intro"><span class="museum-eyebrow">A LITTLE PLACE OF MEMORIES</span><h1>The Secret <span>Museum.</span></h1><p>A little gallery for the art, kindness, and memories the community made.</p></section>
+    <section class="museum-gallery" aria-label="Community gallery"><div class="museum-gallery-heading"><h2>Community Gallery</h2><span id="museum-count">Loading memories…</span></div><div class="museum-grid" id="museum-grid" aria-live="polite"><div class="museum-loading">Gathering little memories… ✦</div></div></section>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='js/museum-page.js') }}" defer></script>
+{% endblock %}

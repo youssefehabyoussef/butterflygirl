@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>ButterflyGirl · Control Center</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+{% set full_access = role in ['developer', 'admin', 'co_owner'] %}
+<body class="admin-page" data-role="{{ role }}" data-csrf="{{ csrf }}">
+  <aside class="sidebar">
+    <a class="brand" href="/">✦ ButterflyGirl <small>CONTROL CENTER</small></a>
+    <div class="sidebar-group"><span>WORKSPACE</span>
+      <a href="#overview" data-page-link="overview" class="active">نظرة عامة</a>
+      <a href="#collaborations" data-page-link="collaborations">التعاونات</a>
+      {% if full_access %}<a href="#approvals" data-page-link="approvals">طلبات الموافقة <i class="nav-count" id="approval-count">{{ approval_requests|selectattr('status','equalto','pending')|list|length }}</i></a>{% endif %}
+      <a href="#museum" data-page-link="museum">Secret Museum</a>
+      {% if full_access %}<a href="#events" data-page-link="events">إدارة الإيفنتات</a><a href="#users" data-page-link="users">الأدوار والفريق</a><a href="#security" data-page-link="security">الأمان</a><a href="#logs" data-page-link="logs">سجل النشاط</a>{% endif %}
+    </div>
+    <div class="sidebar-bottom">
+      <div class="signed-in"><span class="online-dot"></span><div><b>{{ username }}</b><small>{{ {'developer':'DEVELOPER','admin':'ADMIN','co_owner':'CO-OWNER','webmaster':'WEBMASTER'}[role] }}</small></div></div>
+      <form method="post" action="{{ url_for('admin.logout') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="logout-button">تسجيل الخروج</button></form>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="topbar"><div><span class="eyebrow">BUTTERFLYGIRL / MANAGEMENT</span><h1 id="page-title">نظرة عامة</h1><p id="page-subtitle">إدارة محتوى الموقع ومتابعة حالة النظام.</p></div><div class="topbar-badges"><span class="role-chip">{{ role|upper|replace('_','-') }}</span>{% if full_access %}<span class="status-chip {{ 'warn' if settings.get('lockdown') else 'ok' }}">{{ 'وضع القراءة فقط' if settings.get('lockdown') else 'النظام متاح' }}</span>{% endif %}</div></header>
+    {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="notice {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+    {% if not worker_configured %}<div class="notice error">Cloudflare Worker غير مضبوط بعد. أكمل إعدادات النشر الموضحة في README_AR.md حتى تعمل إدارة المحتوى.</div>{% endif %}
+
+    <section class="section-block dashboard-page active" id="overview" data-page="overview">
+      <div class="section-heading"><div><span class="eyebrow">OVERVIEW</span><h2>مرحبًا {{ username }}</h2><p>كل مجموعة وظائف موجودة في صفحة مستقلة من القائمة الجانبية.</p></div></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>التعاونات المنشورة</span><strong>{{ stats.get('collaborations', 0) }}</strong><small>YouTube · Instagram · TikTok</small></article>
+        <article class="stat-card"><span>صور Secret Museum</span><strong>{{ stats.get('museum_images', 0) }}</strong><small>الصور المنشورة</small></article>
+        {% if full_access %}<article class="stat-card"><span>الإيفنتات</span><strong>{{ stats.get('events', 0) }}</strong><small>إدارة العروض والتقييم</small></article><article class="stat-card"><span>سجلات النشاط</span><strong>{{ stats.get('audit_logs', 0) }}</strong><small>عمليات مسجلة</small></article><article class="stat-card"><span>طلبات الموافقة المعلقة</span><strong>{{ approval_requests|selectattr('status','equalto','pending')|list|length }}</strong><small>تحتاج قرارًا من Full Access</small></article>{% endif %}
+      </div>
+      <div class="overview-note"><b>مستوى الوصول الحالي</b><span>{% if role == 'webmaster' %}يمكنك إدارة طلبات التعاون ورفع صور المتحف. النشر والحذف النهائي للتعاونات ينتظر موافقة Full Access.{% elif role == 'developer' %}Full Access مع أدوات إدارة الفريق والتشخيص التقني.{% else %}Full Access لإدارة المحتوى والموافقات والإيفنتات والأمان.{% endif %}</span></div>
+    </section>
+
+    <section class="section-block panel dashboard-page" id="collaborations" data-page="collaborations">
+      <div class="section-heading"><div><span class="eyebrow">CONTENT MANAGER</span><h2>إدارة Collaborations</h2><p>يدعم YouTube وInstagram وTikTok. يجب التحقق من صورة الغلاف قبل إرسال طلب الإضافة.</p></div></div>
+      <form id="collab-form" class="form-grid">
+        <input type="hidden" name="id" id="collab-id">
+        <label class="wide">رابط الفيديو<input name="video_url" id="collab-url" required type="url" placeholder="YouTube / Instagram Reel / TikTok URL"></label>
+        <div class="youtube-preview wide" id="collab-preview" hidden><img id="collab-preview-image" alt="Video cover preview"><div><b id="collab-preview-title"></b><small id="collab-preview-author"></small><span id="collab-preview-status">جارٍ التحقق من الفيديو وصورة الغلاف…</span></div></div>
+        <label class="wide">رابط صورة الغلاف<input name="thumbnail_url" id="collab-thumbnail" type="url" placeholder="يُملأ تلقائيًا أو أضف رابط صورة HTTPS صالحًا"></label>
+        <label>عنوان الفيديو<input name="title" id="collab-title" required maxlength="180"></label>
+        <label>الشريك / العلامة التجارية<input name="partner" id="collab-partner" value="ButterflyGirl"></label>
+        <label>التصنيف<input name="category" id="collab-category" value="Other"></label>
+        <label>التاريخ<input name="date" id="collab-date" placeholder="2026-11-26"></label>
+        <label>الدور<input name="role" id="collab-role"></label>
+        <label>ترتيب العرض<input name="sort_order" id="collab-order" type="number" value="0"></label>
+        <label class="wide">الوصف<textarea name="description" id="collab-description" rows="3"></textarea></label>
+        <label class="wide">Tags (افصل بينها بفاصلة)<input name="tags" id="collab-tags"></label>
+        <div class="form-actions wide"><button class="primary-button" type="submit" id="collab-submit">إرسال طلب إضافة</button><button class="secondary-button" type="button" id="collab-reset">مسح الحقول</button><span id="collab-message" class="inline-message"></span></div>
+      </form>
+      <div class="table-wrap"><table><thead><tr><th>الفيديو</th><th>المنصة</th><th>الشريك</th><th>النشر</th><th>إجراءات</th></tr></thead><tbody id="collab-rows">
+        {% for item in collabs %}<tr data-id="{{ item.id }}"><td><b>{{ item.title }}</b><small>{{ item.video_url or item.youtube_url or item.video_id }}</small></td><td>{{ item.platform|default('youtube')|capitalize }}</td><td>{{ item.partner }}</td><td>{{ 'منشور' if item.published else 'مخفي' }}</td><td><span class="muted">تُحدّث القائمة تلقائيًا</span></td></tr>{% else %}<tr><td colspan="5" class="empty-cell">لا توجد تعاونات في قاعدة البيانات بعد.</td></tr>{% endfor %}
+      </tbody></table></div>
+      <p class="helper-note">طلبات الإضافة والحذف لا تؤثر على الموقع قبل موافقة أحد حسابات Developer أو Admin أو Co-Owner. طلبات التعديل المباشر وتغيير الظهور متاحة لحسابات Full Access فقط.</p>
+    </section>
+
+    {% if full_access %}
+    <section class="section-block panel dashboard-page" id="approvals" data-page="approvals">
+      <div class="section-heading"><div><span class="eyebrow">APPROVAL WORKFLOW</span><h2>طلبات موافقة التعاونات</h2><p>أي موافقة واحدة من Developer أو Admin أو Co-Owner تنفّذ الطلب؛ لا يلزم إجماع الجميع.</p></div><button type="button" class="secondary-button" id="refresh-approvals">تحديث الطلبات</button></div>
+      <div id="approval-list" class="approval-list">
+        {% set pending_requests = approval_requests|selectattr('status', 'equalto', 'pending')|list %}
+        {% for item in pending_requests %}<article class="approval-card" data-request-id="{{ item.id }}"><div class="approval-card-head"><strong>{{ 'إضافة تعاون' if item.action == 'create' else ('حذف تعاون' if item.action == 'delete' else 'تعديل تعاون') }}</strong><span class="status-chip warn">قيد المراجعة</span></div><h3>{{ item.payload.title if item.payload else item.target_id }}</h3><p>طلب بواسطة {{ item.requester_name }} · {{ item.requester_role }} · {{ item.payload.platform if item.payload else '' }}</p><div class="approval-actions"><button class="primary-button" data-approve-request="{{ item.id }}">موافقة وتنفيذ</button><button class="danger-button" data-reject-request="{{ item.id }}">رفض الطلب</button></div></article>{% else %}<div class="empty-cell">لا توجد طلبات معلقة حاليًا.</div>{% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="section-block panel dashboard-page" id="museum" data-page="museum">
+      <div class="section-heading"><div><span class="eyebrow">COMMUNITY GALLERY</span><h2>Secret Museum · الصور</h2><p>يمكن لمسؤول المحتوى رفع الصور مع تأكيد حقوق الاستخدام قبل النشر.</p></div><span class="direct-chip">DIRECT PUBLISH</span></div>
+      <form id="museum-form" class="form-grid" enctype="multipart/form-data">
+        <label class="wide">ملف الصورة<input type="file" name="file" id="museum-file" accept="image/png,image/jpeg,image/webp,image/gif" required></label>
+        <label>عنوان الصورة<input name="title" id="museum-title" maxlength="180" required></label>
+        <label>اسم الفنان / صاحب العمل<input name="artist" id="museum-artist" maxlength="120"></label>
+        <label>رابط المصدر أو الفنان<input name="source_url" id="museum-source" type="url" placeholder="https://..."></label>
+        <label>الترخيص / نوع الإذن<input name="license_name" id="museum-license" value="Permission granted"></label>
+        <label class="wide">نص النسبة أو الإشارة لصاحب العمل<input name="attribution" id="museum-attribution" maxlength="240"></label>
+        <label class="wide">ملاحظة الحقوق<input name="rights_note" id="museum-rights-note" maxlength="800" placeholder="تفاصيل الإذن أو مصدر الصورة"></label>
+        <label class="check-line wide"><input type="checkbox" name="rights_confirmed" id="museum-rights-confirmed" value="yes" required><span>أؤكد أن لدي الحق أو الإذن اللازم لنشر هذه الصورة، وأن بيانات صاحب العمل/المصدر صحيحة حسب علمي.</span></label>
+        <div class="form-actions wide"><button class="primary-button" type="submit">رفع الصورة ونشرها مباشرة</button><span id="museum-message" class="inline-message"></span></div>
+      </form>
+      <div class="museum-admin-grid" id="museum-items">
+        {% for item in museum_images %}<article class="museum-admin-card" data-id="{{ item.id }}"><img src="{{ item.src }}" alt=""><div><b>{{ item.title or item.original_name }}</b><small>{{ item.artist or 'بدون اسم فنان' }}</small><span>{{ 'منشورة' if item.published else 'مخفية' }}</span>{% if full_access %}<div class="card-actions"><button type="button" class="tiny-button" data-toggle-museum="{{ item.id }}" data-published="{{ 'true' if item.published else 'false' }}">{{ 'إخفاء' if item.published else 'نشر' }}</button><button type="button" class="tiny-button danger" data-delete-museum="{{ item.id }}">حذف</button></div>{% endif %}</div></article>{% else %}<div class="empty-cell">المتحف لا يحتوي على صور حتى الآن.</div>{% endfor %}
+      </div>
+    </section>
+
+    {% if full_access %}
+    <section class="section-block panel dashboard-page" id="events" data-page="events">
+      <div class="section-heading"><div><span class="eyebrow">LIVE EVENT CONTROL</span><h2>إدارة الإيفنتات</h2><p>التحكم في الإيفنت وتقييم Kick وOBS Browser Source.</p></div><button class="secondary-button" id="kick-subscribe" type="button">ربط Kick Chat Webhook</button></div>
+      <form id="event-create-form" class="form-grid compact-grid"><label>اسم الإيفنت<input name="title" required maxlength="180" placeholder="Purple Butterfly Talent Show"></label><label>وصف الإيفنت<input name="description" maxlength="1200"></label><label>مدة التقييم بالثواني<input name="vote_seconds" type="number" min="5" max="120" value="16"></label><div class="form-actions"><button class="primary-button">إنشاء إيفنت</button><span id="event-create-message" class="inline-message"></span></div></form>
+      <div class="event-manager-grid"><div class="event-list-wrap"><h3>الإيفنتات</h3><div id="event-list">{% for event in events %}<button class="event-picker" data-event-id="{{ event.id }}"><b>{{ event.title }}</b><small>{{ event.status }}</small></button>{% else %}<p class="empty-cell">لا توجد إيفنتات.</p>{% endfor %}</div></div><div class="event-editor"><div class="event-editor-head"><div><h3 id="selected-event-title">اختر إيفنت</h3><span id="selected-event-status" class="muted">—</span></div><code id="selected-event-id"></code></div><form id="participant-form" class="inline-form"><input name="display_name" placeholder="اسم المشارك" required><input name="category" placeholder="الفئة"><input name="avatar_url" placeholder="رابط الصورة (اختياري)"><button class="primary-button">إضافة مشارك</button></form><div id="participant-list" class="participant-list"></div><div class="event-actions"><button data-event-action="start" type="button">Start</button><button data-event-action="pause" type="button">Pause</button><button data-event-action="resume" type="button">Resume</button><button data-event-action="next" type="button">Next</button><button data-event-action="skip" type="button">Skip</button><button data-event-action="open_vote" type="button">فتح التقييم · 16s</button><button data-event-action="close_vote" type="button">إغلاق التقييم</button><button class="danger" data-event-action="end" type="button">End Event</button></div><div class="overlay-copy"><span>OBS Browser Source URL</span><code id="overlay-url">اختر الإيفنت لعرض الرابط</code><button type="button" class="tiny-button" id="copy-overlay">نسخ الرابط</button></div></div></div>
+    </section>
+
+    <section class="section-block panel dashboard-page" id="users" data-page="users">
+      <div class="section-heading"><div><span class="eyebrow">ACCESS CONTROL</span><h2>الأدوار والفريق</h2><p>التحقق يتم من Discord Role ID وليس اسم الرتبة.</p></div></div>
+      <div class="role-grid">
+        <article><b>Developer</b><p>حساب واحد محدد بـDiscord User ID، وله Full Access وإدارة سحب وصول الموقع.</p><code>{{ roles_config.developer_id }}</code></article>
+        <article><b>Admin</b><p>Full Access؛ إزالة رتبة Admin من Discord تسحب الصلاحية.</p><code>{{ roles_config.admin_roles|join(', ') or 'لم تتم إضافة Admin Role IDs' }}</code></article>
+        <article><b>Co-Owner</b><p>Full Access مماثل لـAdmin؛ إزالة رتبة Co-Owner من Discord تسحب الصلاحية.</p><code>{{ roles_config.co_owner_roles|join(', ') or 'أضف Co-Owner Role ID في config/discord_roles.json' }}</code></article>
+        <article><b>Webmaster</b><p>إدارة طلبات التعاون ورفع صور Secret Museum دون الوصول إلى الإعدادات أو السجل.</p><code>{{ roles_config.webmaster_roles|join(', ') or 'لم تتم إضافة Webmaster Role IDs' }}</code></article>
+      </div>
+      {% if role == 'developer' %}
+      <div class="section-heading team-subheading"><div><h3>حسابات الفريق التي دخلت الموقع</h3><p>يمكن للمطور إيقاف وصول حساب من الموقع دون تعديل رتب Discord.</p></div></div>
+      <div id="team-list" class="team-list">
+        {% for member in team_members %}<article class="team-row" data-user-id="{{ member.user_id }}"><div><b>{{ member.username }}</b><small>{{ member.user_id }} · {{ member.last_role }} · آخر دخول {{ member.last_seen }}</small></div><button type="button" class="tiny-button danger" data-revoke-user="{{ member.user_id }}">إيقاف وصول الموقع</button></article>{% else %}<div class="empty-cell">لا توجد حسابات مسجلة بعد.</div>{% endfor %}
+      </div>
+      <div class="section-heading team-subheading"><div><h3>الحسابات الموقوفة</h3></div></div>
+      <div id="revoked-list" class="team-list">
+        {% for member in revoked_members %}<article class="team-row" data-user-id="{{ member.user_id }}"><div><b>{{ member.user_id }}</b><small>{{ member.reason or 'بدون سبب مسجل' }}</small></div><button type="button" class="tiny-button" data-restore-user="{{ member.user_id }}">استعادة الوصول</button></article>{% else %}<div class="empty-cell">لا توجد حسابات موقوفة.</div>{% endfor %}
+      </div>
+      {% endif %}
+      <p class="helper-note">تعديل Discord Role IDs يتم من ملف config/discord_roles.json. لا تضع أي Token أو Secret داخل هذا الملف.</p>
+    </section>
+
+    <section class="section-block panel dashboard-page" id="security" data-page="security">
+      <div class="section-heading"><div><span class="eyebrow">SECURITY</span><h2>الأمان وإيقاف الطوارئ</h2></div><span class="status-chip {{ 'warn' if settings.get('lockdown') else 'ok' }}">{{ 'LOCKDOWN ON' if settings.get('lockdown') else 'NORMAL' }}</span></div>
+      <p>وضع إيقاف الطوارئ يمنع عمليات الكتابة من لوحة الإدارة مع بقاء القراءة متاحة.</p>
+      <form id="lockdown-form" class="inline-form"><input name="reason" placeholder="سبب الإيقاف أو ملاحظة الإلغاء" value="{{ settings.get('reason','') }}"><input type="hidden" name="lockdown" value="{{ 'false' if settings.get('lockdown') else 'true' }}"><button class="{{ 'danger-button' if not settings.get('lockdown') else 'primary-button' }}">{{ 'تفعيل وضع القراءة فقط' if not settings.get('lockdown') else 'إلغاء وضع القراءة فقط' }}</button></form>
+    </section>
+
+    <section class="section-block panel audit-panel dashboard-page" id="logs" data-page="logs">
+      <div class="section-heading"><div><span class="eyebrow">AUDIT TRAIL</span><h2>سجل النشاط</h2><p>{% if audit_filtered %}نتائج البحث في السجلات المحفوظة{% else %}يعرض آخر 48 ساعة فقط؛ السجلات الأقدم محفوظة بالكامل.{% endif %}</p></div><a class="secondary-button" href="{{ url_for('admin.download_audit_logs') }}">تنزيل كل السجلات CSV</a></div>
+      <form class="audit-filters" method="get" action="{{ url_for('admin.dashboard') }}#logs"><label>من تاريخ<input type="date" name="from" value="{{ audit_filters.get('from','') }}"></label><label>إلى تاريخ<input type="date" name="to" value="{{ audit_filters.get('to','') }}"></label><label>المستخدم<input name="user" value="{{ audit_filters.get('user','') }}" placeholder="الاسم أو Discord ID"></label><label>نوع العملية<input name="action" value="{{ audit_filters.get('action','') }}" placeholder="نشر، حذف، تسجيل دخول..."></label><label class="audit-query">بحث في التفاصيل<input name="q" value="{{ audit_filters.get('q','') }}" placeholder="عنوان فيديو، رابط، سبب فشل..."></label><div class="audit-filter-actions"><button class="primary-button" type="submit">بحث في السجلات</button><a class="secondary-button" href="{{ url_for('admin.dashboard') }}#logs">عرض آخر 48 ساعة</a></div></form>
+      {% if role in ['admin','co_owner'] %}<div class="audit-simple-list">{% for log in logs %}<article class="audit-simple-item"><div class="audit-simple-top"><strong>{{ log.admin_action_label }}</strong><span class="audit-result {{ 'is-success' if log.admin_outcome == 'success' else ('is-failure' if log.admin_outcome == 'failure' else 'is-neutral') }}">{{ 'نجحت' if log.admin_outcome == 'success' else ('فشلت' if log.admin_outcome == 'failure' else 'مسجلة') }}</span></div><p>{{ log.admin_summary }}</p><div class="audit-simple-meta"><span>{{ log.actor_name or 'النظام' }} · {{ log.admin_actor_role }}</span><time>{{ log.admin_created_at }}</time></div></article>{% else %}<div class="empty-cell">لا توجد سجلات مطابقة للبحث.</div>{% endfor %}</div>
+      {% else %}<div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>المستخدم</th><th>الدور</th><th>العملية</th><th>التفاصيل التقنية</th></tr></thead><tbody>{% for log in logs %}<tr><td>{{ log.created_at }}</td><td>{{ log.actor_name }}</td><td>{{ log.actor_role }}</td><td>{{ log.action }}</td><td><code>{{ log.details_json }}</code></td></tr>{% else %}<tr><td colspan="5" class="empty-cell">لا توجد سجلات مطابقة للبحث.</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+    </section>
+    {% endif %}
+    <footer class="admin-footer">ButterflyGirl Control Center · Cloudflare D1 / GitHub Storage · Vercel</footer>
+  </main>
+  <script src="{{ url_for('static', filename='js/admin.js') }}" defer></script>
+</body>
+</html>

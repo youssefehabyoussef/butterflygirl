@@ -1,0 +1,29 @@
+{#
+  One social card.
+  - Real URL  -> normal link that opens the platform in a new tab.
+  - "#" / empty (link not set yet) -> same card, but not clickable, shown as "Soon".
+#}
+{% macro social_card(key, css_class, icon, name, hint, url) %}
+{% set ready = url and url != '#' %}
+{% if ready %}
+<a class="social-card {{ css_class }}" href="{{ url }}" target="_blank" rel="noopener noreferrer"
+   data-platform="{{ key }}" aria-label="{{ name }}">
+    <span class="social-icon" aria-hidden="true">{{ icon }}</span>
+    <span class="social-copy">
+        <strong>{{ name }}</strong>
+        <small data-i18n="socials.{{ key }}">{{ hint }}</small>
+    </span>
+    <span class="card-arrow" aria-hidden="true">↗</span>
+</a>
+{% else %}
+<a class="social-card {{ css_class }} is-pending" role="link" aria-disabled="true" tabindex="-1"
+   data-platform="{{ key }}" aria-label="{{ name }}">
+    <span class="social-icon" aria-hidden="true">{{ icon }}</span>
+    <span class="social-copy">
+        <strong>{{ name }}</strong>
+        <small data-i18n="socials.{{ key }}">{{ hint }}</small>
+    </span>
+    <span class="card-soon" data-i18n="socials.soon">Soon</span>
+</a>
+{% endif %}
+{% endmacro %}

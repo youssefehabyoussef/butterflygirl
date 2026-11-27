@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block page_title %}Collaborations | ButterflyGirl{% endblock %}
+{% block meta_description %}All published ButterflyGirl collaborations across YouTube, Instagram, and TikTok.{% endblock %}
+{% block og_title %}Collaborations | ButterflyGirl{% endblock %}
+{% block og_description %}Watch the latest community collaborations and creator moments.{% endblock %}
+{% block twitter_title %}Collaborations | ButterflyGirl{% endblock %}
+{% block twitter_description %}Watch the latest community collaborations and creator moments.{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static',filename='css/collaborations.css') }}">{% endblock %}
+{% block content %}
+<div class="site-shell collaborations-shell">
+  <header class="site-nav">
+    <a class="nav-brand" href="/"><span class="nav-brand-text">ButterflyGirl</span></a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="/#home" data-i18n="nav.home">Home</a><a href="/#socials" data-i18n="nav.socials">Socials</a><a href="/#streams" data-i18n="nav.live">Live</a><a class="active" href="/collaborations" data-i18n="nav.collaborations">Collaborations</a><a href="/museum" data-i18n="nav.museum">Museum</a><a href="/#about" data-i18n="nav.about">About</a>
+    </nav>
+    <div class="nav-tools"><button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language" title="العربية"><span class="lang-en">AR</span><span class="lang-ar">EN</span></button></div>
+  </header>
+  <main class="collab-main">
+    {% if videos %}
+      <div class="collab-filters"><button class="active" data-filter="all" data-i18n="collab.all">All</button>{% for c in categories %}<button data-filter="{{ c|e }}">{{ c }}</button>{% endfor %}</div>
+      <section class="collab-grid">
+      {% for v in videos %}
+        <article class="collab-card" data-category="{{ v.category|e }}" data-platform="{{ v.platform|e }}">
+          <button class="collab-toggle" aria-expanded="false" type="button">
+            <span class="collab-thumb"><img src="{{ v.thumbnail_url }}" loading="lazy" alt=""><i>▶</i></span>
+            <span class="collab-copy"><small>{{ v.partner }} · {{ v.platform|capitalize }}</small><b>{{ v.title }}</b><em data-i18n="collab.openDetails">Open details</em></span><span aria-hidden="true">⌄</span>
+          </button>
+          <div class="collab-details" hidden>
+            {% if v.embed_url %}
+              <div class="collab-player" data-embed-url="{{ v.embed_url|e }}" data-video-url="{{ v.video_url|e }}"><button class="load-video" type="button">▶ Watch {{ v.platform|capitalize }} video here</button></div>
+            {% else %}
+              <a class="collab-platform-open" href="{{ v.video_url }}" target="_blank" rel="noopener noreferrer">Open on {{ v.platform|capitalize }} ↗</a>
+            {% endif %}
+            <div class="collab-meta">{% if v.date %}<span>DATE<br>{{ v.date }}</span>{% endif %}</div>
+            {% if v.description %}<p>{{ v.description }}</p>{% endif %}
+            <div class="collab-tags">{% for tag in v.tags %}<span>#{{ tag }}</span>{% endfor %}</div>
+            <a target="_blank" rel="noopener noreferrer" href="{{ v.video_url }}" data-i18n="collab.openVideo">Open on platform ↗</a>
+          </div>
+        </article>
+      {% endfor %}
+      </section>
+    {% else %}
+      <section class="collab-empty"><span>✦</span><h2 data-i18n="collab.emptyTitle">The next collaboration is on its way.</h2><p data-i18n="collab.emptyDescription">This space is where special videos and shared projects will appear.</p></section>
+    {% endif %}
+  </main>
+</div>
+<script src="{{ url_for('static',filename='js/collaborations.js') }}" defer></script>
+{% endblock %}

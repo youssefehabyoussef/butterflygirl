@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/404.css') }}">
+{% endblock %}
+
+{% block content %}
+<main data-page="404" class="error-page">
+    <div class="error-background" aria-hidden="true">
+        <span class="error-orbit orbit-a"></span>
+        <span class="error-orbit orbit-b"></span>
+        <span class="error-particle p1">✦</span>
+        <span class="error-particle p2">·</span>
+        <span class="error-particle p3">✦</span>
+        <span class="error-particle p4">·</span>
+    </div>
+
+    <section class="error-card" aria-labelledby="error-title">
+        <div class="error-art" aria-hidden="true">
+            <div class="error-glow"></div>
+            <div class="error-ring ring-one"></div>
+            <div class="error-ring ring-two"></div>
+
+            <div class="error-butterfly">
+                <img src="{{ url_for('static', filename='assets/error-character.webp') }}?v=1"
+                     alt=""
+                     class="error-character-img"
+                     style="width:100%;height:100%;object-fit:contain;display:block;">
+            </div>
+        </div>
+
+        <div class="error-copy">
+            <span class="error-kicker">404 · LOST IN THE WINGS</span>
+
+            <div class="error-number" aria-hidden="true">404</div>
+
+            <h1 id="error-title">
+                Oops! This page
+                <span>flew away.</span>
+            </h1>
+
+            <p>
+                Looks like this little corner of the web has wandered
+                somewhere else. Let's get you back to ButterflyGirl's home.
+            </p>
+
+            <div class="error-actions">
+                <a class="error-button error-button-primary" href="/">
+                    <span>Take me home</span>
+                    <span aria-hidden="true">↗</span>
+                </a>
+
+                <button class="error-button error-button-ghost"
+                        type="button"
+                        onclick="window.history.back()">
+                    Go back
+                </button>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}
+
+<script>
+    // 404 is not an intro screen. If the visitor goes home from here,
+    // keep the session intro skipped just like a normal return navigation.
+    try {
+        sessionStorage.setItem("butterflyGirlLoaderShown", "1");
+    } catch (e) {}
+</script>

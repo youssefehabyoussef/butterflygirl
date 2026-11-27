@@ -1,0 +1,31 @@
+:root {
+    --bg-dark: #0d0715;
+    --bg-secondary: #160b24;
+    --surface: #1d1030;
+    --surface-hover: #271541;
+    --surface-border: rgba(196, 181, 253, 0.12);
+
+    --primary-purple: #8b5cf6;
+    --bright-purple: #a855f7;
+    --lavender: #c4b5fd;
+    --glow-purple: rgba(168, 85, 247, 0.35);
+
+    --text-main: #f5f5ff;
+    --text-muted: #aaa0ba;
+    --text-white: #ffffff;
+
+    --status-live: #ff4d67;
+    --status-live-glow: rgba(255, 77, 103, 0.4);
+    --status-success: #7cffb2;
+    --status-offline: #aaa0ba;
+
+    --font-heading: 'Arial Rounded MT Bold', 'Trebuchet MS', 'Segoe UI', sans-serif;
+    --font-body: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-full: 9999px;
+
+    --shadow-glow: 0 0 20px var(--glow-purple);
+}

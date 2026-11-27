@@ -1,0 +1,254 @@
+{% extends "base.html" %}
+
+{% from "components/social_card.html" import social_card %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/collaborations.css') }}"><script src="{{ url_for('static', filename='js/collaborations.js') }}" defer></script>
+{% endblock %}
+{% block content %}
+<div class="site-shell">
+
+    <header class="site-nav">
+        <a class="nav-brand" href="#home" aria-label="ButterflyGirl home">
+            <span class="nav-butterfly"><img src="{{ url_for('static', filename='assets/navbar-avatar.jpg') }}" alt=""></span>
+            <span class="nav-brand-text">ButterflyGirl</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+            <a class="active" href="#home" data-i18n="nav.home">Home</a>
+            <a href="#socials" data-i18n="nav.socials">Socials</a>
+            <a href="#streams" data-i18n="nav.live">Live</a>
+            <a href="/collaborations" data-i18n="nav.collaborations">Collaborations</a>
+            <a href="/museum" data-i18n="nav.museum">Museum</a>
+            <a href="#about" data-i18n="nav.about">About</a>
+        </nav>
+
+        <div class="nav-tools">
+            <button class="lang-toggle" id="lang-toggle" type="button"
+                    aria-label="Switch language" title="العربية">
+                <span class="lang-en">AR</span>
+                <span class="lang-ar">EN</span>
+            </button>
+
+            <a class="nav-status" href="#streams" aria-label="Open stream status">
+                <span class="status-dot" id="nav-status-dot"></span>
+                <span id="nav-status-text" data-i18n="status.checking">Checking</span>
+            </a>
+        </div>
+    </header>
+
+    <main id="home">
+
+        <!-- HERO -->
+        <section class="hero-section">
+            <div class="hero-copy">
+                <div class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    <span class="eyebrow-role" id="hero-role-rotator" aria-live="polite">Streamer</span>
+                </div>
+
+                <h1 data-i18n-html="hero.title">
+                    A little place<br>
+                    <span>for ButterflyGirl.</span>
+                </h1>
+
+                <p class="hero-description" data-i18n="hero.description">
+                    Streams, socials, updates, and everything you need to find
+                    ButterflyGirl — gathered in one soft purple corner of the web.
+                </p>
+
+                <div class="hero-actions">
+                    <a class="btn btn-primary" id="watch-live-btn" href="#streams">
+                        <span class="btn-dot"></span>
+                        <span id="watch-live-label" data-i18n="hero.checkLive">Check live status</span>
+                    </a>
+
+                    <a class="btn btn-ghost" href="#socials">
+                        <span data-i18n="hero.socials">Find the socials</span>
+                        <span aria-hidden="true">↓</span>
+                    </a>
+                </div>
+
+                <div class="hero-mini-stats" aria-label="Current stream information">
+                    <div class="mini-stat">
+                        <strong id="hero-live-label">OFFLINE</strong>
+                        <span data-i18n="hero.streamStatus">stream status</span>
+                    </div>
+
+                    <div class="mini-stat">
+                        <strong id="hero-platform">—</strong>
+                        <span data-i18n="hero.currentPlatform">current platform</span>
+                    </div>
+
+                    <div class="mini-stat mini-stat-soft">
+                        <strong data-i18n="hero.online">ONLINE</strong>
+                        <span data-i18n="hero.homeBase">home base</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-art" aria-hidden="true">
+                <div class="art-glow"></div>
+                <div class="orb orb-one"></div>
+                <div class="orb orb-two"></div>
+
+                <div class="butterfly-stage channel-art">
+                    <div class="channel-image-ring"></div>
+                    <img
+                        class="channel-image"
+                        src="{{ url_for('static', filename='assets/butterflygirl-home.jpg') }}"
+                        alt="ButterflyGirl"
+                    >
+                </div>
+
+                <span class="floating-pill pill-one">LIVE</span>
+                <span class="floating-pill pill-two">SOCIALS</span>
+                <span class="floating-pill pill-three">BUTTERFLY</span>
+            </div>
+        </section>
+
+        <!-- LIVE STATUS -->
+        <section class="status-banner reveal" id="streams" aria-live="polite">
+            <div class="status-icon" id="status-icon">✦</div>
+
+            <div class="status-main">
+                <span class="section-kicker" data-i18n="status.kicker">STREAM STATUS</span>
+                <h2 id="stream-status-title">Checking the stream...</h2>
+                <p id="stream-status-description">Fetching the latest available status.</p>
+                <div class="live-details" id="live-details" hidden>
+                    <span id="live-title"></span>
+                    <span id="live-category"></span>
+                    <span id="live-viewers"></span>
+                </div>
+            </div>
+
+            <div class="status-meta">
+                <div class="status-platform-wrap">
+                    <span class="status-label" data-i18n="status.platform">PLATFORM</span>
+                    <span id="status-platform">—</span>
+                </div>
+
+                <a id="status-action"
+                   class="status-action"
+                   href="#"
+                   target="_blank"
+                   rel="noopener"
+                   data-i18n="status.openChannel">
+                    Open channel ↗
+                </a>
+            </div>
+        </section>
+
+        <!-- OPTIONAL VOD DATA: hidden unless the backend returns VODs -->
+        <section class="stream-extra reveal" id="stream-extra" hidden>
+            <div class="extra-panel" id="recent-panel" hidden>
+                <div class="section-heading compact">
+                    <div>
+                        <span class="section-kicker" data-i18n="recent.kicker">RECENT VODS</span>
+                        <h2 data-i18n="recent.title">Recent VODs.</h2>
+                    </div>
+                </div>
+                <div class="recent-grid" id="recent-list"></div>
+            </div>
+        </section>
+
+        <!-- LATEST COLLABORATIONS -->
+        <section class="latest-section reveal" id="latest-videos">
+            <div class="section-heading latest-heading">
+                <div>
+                    <span class="section-kicker" data-i18n="latest.kicker">A LITTLE SOMETHING NEW</span>
+                    <h2 data-i18n-html="latest.title">Latest <span>moments.</span></h2>
+                </div>
+                <a class="section-link" href="/collaborations" data-i18n="latest.all">View all collaborations ↗</a>
+            </div>
+            {% if latest_videos %}
+            <div class="latest-grid">
+                {% for video in latest_videos %}
+                <article class="latest-card" data-embed-url="{{ video.embed_url|e }}" data-video-url="{{ video.video_url|e }}">
+                    <button class="latest-watch" type="button" aria-label="Watch {{ video.title|e }} on this website">
+                        <span class="latest-thumb">
+                            <img src="{{ video.thumbnail_url }}" alt="" loading="lazy">
+                            <span class="latest-play" aria-hidden="true">▶</span>
+                        </span>
+                        <span class="latest-card-copy"><small>{{ video.partner }} · {{ video.platform|capitalize }}</small><strong>{{ video.title }}</strong><em data-i18n="latest.openVideo">Watch here</em></span>
+                    </button>
+                </article>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="latest-empty"><span aria-hidden="true">✧</span><p data-i18n="latest.empty">New moments are on their way — check back soon.</p><a href="/collaborations" data-i18n="latest.emptyLink">Explore collaborations ↗</a></div>
+            {% endif %}
+        </section>
+
+        <!-- SOCIALS -->
+        <section class="content-section reveal" id="socials">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker" data-i18n="socials.kicker">FIND BUTTERFLYGIRL</span>
+                    <h2 data-i18n="socials.title">Follow the wings.</h2>
+                </div>
+
+                <p data-i18n="socials.description">
+                    The places where streams, posts, videos, and community
+                    updates live.
+                </p>
+            </div>
+
+            <div class="social-grid">
+                {{ social_card('youtube',      'social-youtube',   '▶', 'YouTube',      'Videos & clips',      socials.youtube) }}
+                {{ social_card('twitch',       'social-twitch',    '◈', 'Twitch',       'Live streams',        socials.twitch) }}
+                {{ social_card('kick',         'social-kick',      'K', 'Kick',         'Live streams',        socials.kick) }}
+                {{ social_card('youtube_vods', 'social-vods',      '▶', 'YouTube VODs', 'Recorded streams',    socials.youtube_vods) }}
+                {{ social_card('tiktok',       'social-tiktok',    '♪', 'TikTok',       'Short-form content',  socials.tiktok) }}
+                {{ social_card('instagram',    'social-instagram', '◎', 'Instagram',    'Photos & stories',    socials.instagram) }}
+                {{ social_card('discord',      'social-discord',   '⌁', 'Discord',      'Community',           socials.discord) }}
+            </div>
+
+            <div class="social-note">
+                <span>✦</span>
+                <span data-i18n="socials.note">More links can be added later without changing the layout.</span>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="about-section reveal" id="about">
+            <div class="about-card">
+                <div class="about-visual" aria-hidden="true">
+                    <div class="about-ring about-ring-one"></div>
+                    <div class="about-ring about-ring-two"></div>
+                    <div class="about-butterfly">
+                        <img src="{{ url_for('static', filename='assets/butterflygirl-about.webp') }}" alt="ButterflyGirl">
+                    </div>
+                </div>
+
+                <div class="about-copy">
+                    <span class="section-kicker" data-i18n="about.kicker">ABOUT</span>
+                    <h2 data-i18n="about.title">A simple home for ButterflyGirl.</h2>
+
+                    <p data-i18n="about.description">
+                        This is the starting point: one clean place for the
+                        community to find the right accounts and know where
+                        ButterflyGirl is streaming.
+                    </p>
+
+                    <div class="about-points">
+                        <span data-i18n="about.point1">✦ Social links</span>
+                        <span data-i18n="about.point2">✦ Live status</span>
+                        <span data-i18n="about.point3">✦ One simple home</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    
+
+
+
+
+</main>
+
+    <footer class="site-footer">
+        <span>© <span id="year"></span> ButterflyGirl</span>
+        <span data-i18n="footer">Made by YOFS2005 for the community</span>
+    </footer>
+
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block page_title %}Easter Eggs | ButterflyGirl{% endblock %}
+{% block meta_description %}Discover hidden surprises and secret moments around the ButterflyGirl community website.{% endblock %}
+{% block og_title %}Easter Eggs | ButterflyGirl{% endblock %}
+{% block og_description %}A little mystery, hidden moments, and discoveries waiting to be found.{% endblock %}
+{% block twitter_title %}Easter Eggs | ButterflyGirl{% endblock %}
+{% block twitter_description %}A little mystery, hidden moments, and discoveries waiting to be found.{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/easter-eggs-page.css') }}">{% endblock %}
+{% block content %}
+<div class="site-shell easter-shell">
+  <header class="site-nav">
+    <a class="nav-brand" href="/" aria-label="ButterflyGirl home"><span class="nav-butterfly"><img src="{{ url_for('static', filename='assets/navbar-avatar.jpg') }}" alt=""></span><span class="nav-brand-text">ButterflyGirl</span></a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="/" data-i18n="nav.home">Home</a>
+      <a href="/#socials" data-i18n="nav.socials">Socials</a>
+      <a href="/collaborations" data-i18n="nav.collaborations">Collaborations</a>
+      <a href="/museum" data-i18n="nav.museum">Museum</a>
+      <a href="/#about" data-i18n="nav.about">About</a>
+    </nav>
+    <div class="nav-tools"><button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language" title="العربية"><span class="lang-en">AR</span><span class="lang-ar">EN</span></button></div>
+  </header>
+
+  <main class="eggs-main" data-easter-eggs-page>
+    <section class="eggs-hero">
+      <span class="section-kicker" data-i18n="eggs.kicker">A LITTLE MYSTERY</span>
+      <h1 data-i18n-html="eggs.title">The secret side <span>of ButterflyGirl.</span></h1>
+      <p data-i18n="eggs.description">A collection of hidden moments, tiny surprises, and things waiting to be discovered. The codes stay secret — the discoveries are yours.</p>
+      <div class="eggs-actions">
+        <button type="button" class="btn btn-primary" data-open-secret-search data-i18n="eggs.openSearch">Enter a secret code</button>
+        <a href="/museum" class="btn btn-ghost" data-i18n="eggs.openMuseum">Open the Secret Museum</a>
+      </div>
+      <div class="eggs-progress"><span data-i18n="eggs.progress">Your discoveries</span><strong><b id="eggs-found-count">0</b> / 6</strong><div class="eggs-progress-track"><i id="eggs-progress-fill"></i></div></div>
+    </section>
+
+    <section class="eggs-collection" aria-label="Easter egg collection">
+      <div class="eggs-section-heading"><div><span class="section-kicker" data-i18n="eggs.collectionKicker">HIDDEN IN PLAIN SIGHT</span><h2 data-i18n-html="eggs.collectionTitle">Find the <span>little wonders.</span></h2></div><button class="tiny-button" type="button" data-open-color-room data-i18n="eggs.palette">Open the Color Room</button></div>
+      <div class="eggs-grid">
+        {% set egg_items = [
+          ('bomba', '✦'), ('butterflygirl', '🦋'), ('konami', '⌁'),
+          ('yofs2005', '☄'), ('hossamx', '✧'), ('credits', '♡')
+        ] %}
+        {% for egg_id, symbol in egg_items %}
+        <article class="egg-discovery-card" data-egg-id="{{ egg_id }}">
+          <span class="egg-card-symbol" aria-hidden="true">{{ symbol }}</span>
+          <div class="egg-card-copy"><h3 data-i18n="eggs.name.{{ egg_id }}">{{ egg_id|replace('_',' ')|title }}</h3><p data-i18n="eggs.hint.{{ egg_id }}">A hidden surprise is waiting.</p><span class="egg-discovery-status" data-discovery-status data-i18n="eggs.statusHidden">Still hidden</span></div>
+          <span class="egg-card-mark" aria-hidden="true">?</span>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>© <span id="year"></span> ButterflyGirl</span><span data-i18n="footer">Made by YOFS2005 for the community</span></footer>
+</div>
+<script src="{{ url_for('static', filename='js/easter-eggs-page.js') }}" defer></script>
+{% endblock %}
