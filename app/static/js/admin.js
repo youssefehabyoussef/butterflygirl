@@ -96,14 +96,14 @@
     if (!preview || !url) { if (preview) preview.hidden = true; return; }
     const sequence = ++previewSequence;
     preview.hidden = false;
-    $("#collab-preview-status").textContent = "جارٍ التحقق من المنصة وصورة الغلاف…";
+    $("#collab-preview-status").textContent = "جارٍ التحقق من رابط الفيديو والغلاف إن توفر…";
     try {
       const data = await requestApi(`v1/admin/collaborations/preview?url=${encodeURIComponent(url)}`);
       if (sequence !== previewSequence) return;
-      $("#collab-preview-image").src = data.thumbnail_url || "";
+      if (data.thumbnail_url) $("#collab-preview-image").src = data.thumbnail_url; else $("#collab-preview-image").removeAttribute("src");
       $("#collab-preview-title").textContent = data.title || "أدخل عنوان الفيديو يدويًا";
       $("#collab-preview-author").textContent = `${data.platform} · ${data.partner || ""}`;
-      $("#collab-preview-status").textContent = data.thumbnail_url ? "تم العثور على غلاف تلقائيًا؛ سيتم التحقق منه مرة أخرى عند الإرسال." : "لم يتم العثور على غلاف تلقائيًا؛ أضف رابط صورة غلاف HTTPS قبل الإرسال.";
+      $("#collab-preview-status").textContent = data.thumbnail_url ? "تم العثور على غلاف تلقائيًا؛ سيتم التحقق منه مرة أخرى عند الإرسال." : "لم يتم العثور على غلاف تلقائيًا؛ يمكنك المتابعة بدون صورة غلاف.";
       if (data.thumbnail_url) $("#collab-thumbnail").value = data.thumbnail_url;
       if (data.title && $("#collab-title").dataset.userEdited !== "1") $("#collab-title").value = data.title;
       if (data.partner && $("#collab-partner").dataset.userEdited !== "1") $("#collab-partner").value = data.partner;
@@ -120,7 +120,6 @@
     const data = formObject(collabForm);
     data.tags = String(data.tags || "").split(",").map(x => x.trim()).filter(Boolean);
     data.sort_order = Number(data.sort_order || 0);
-    if (!data.thumbnail_url) return showMessage("collab-message", "لا يمكن إرسال طلب بدون صورة غلاف.", true);
     try {
       const result = await requestApi("v1/admin/collaborations", { method: "POST", body: JSON.stringify(data) });
       showMessage("collab-message", result.pending ? `تم إرسال طلب الإضافة للموافقة (${result.request_id}).` : "تم تحديث التعاون.");

@@ -22,7 +22,7 @@
       {% for v in videos %}
         <article class="collab-card" data-category="{{ v.category|e }}" data-platform="{{ v.platform|e }}">
           <button class="collab-toggle" aria-expanded="false" type="button">
-            <span class="collab-thumb"><img src="{{ v.thumbnail_url }}" loading="lazy" alt=""><i>▶</i></span>
+            <span class="collab-thumb">{% if v.thumbnail_url %}<img src="{{ v.thumbnail_url }}" loading="lazy" alt="">{% else %}<span class="collab-thumb-placeholder" aria-hidden="true">✦</span>{% endif %}<i>▶</i></span>
             <span class="collab-copy"><small>{{ v.partner }} · {{ v.platform|capitalize }}</small><b>{{ v.title }}</b><em data-i18n="collab.openDetails">Open details</em></span><span aria-hidden="true">⌄</span>
           </button>
           <div class="collab-details" hidden>

@@ -120,7 +120,6 @@ async function previewCollaboration(rawUrl) {
       const response = await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(parsed.video_url)}&format=json`, { headers: { accept: 'application/json' } });
       const meta = await response.json().catch(() => ({}));
       if (response.ok) { title = cleanText(meta.title, 180); partner = cleanText(meta.author_name, 120); thumbnail_url = cleanHttpUrl(meta.thumbnail_url, 500); }
-      if (!thumbnail_url) thumbnail_url = `https://i.ytimg.com/vi/${parsed.provider_id}/hqdefault.jpg`;
     } else if (parsed.platform === 'tiktok') {
       const response = await fetch(`https://www.tiktok.com/oembed?url=${encodeURIComponent(parsed.video_url)}`, { headers: { accept: 'application/json' } });
       const meta = await response.json().catch(() => ({}));
@@ -179,7 +178,7 @@ async function publicCollaborations(env) {
     platform: row.platform || 'youtube',
     video_url: row.video_url || `https://www.youtube.com/watch?v=${row.video_id}`,
     youtube_url: row.video_url || `https://www.youtube.com/watch?v=${row.video_id}`,
-    thumbnail_url: row.thumbnail_url || `https://i.ytimg.com/vi/${row.video_id}/hqdefault.jpg`,
+    thumbnail_url: row.thumbnail_url || '',
     title: row.title, partner: row.partner, category: row.category, date: row.date,
     role: row.role, description: row.description, tags: safeJson(row.tags_json, []), published: true,
   }));
@@ -753,7 +752,7 @@ async function handle(request, env) {
       ...row, platform: row.platform || 'youtube',
       provider_id: String(row.video_id || '').includes(':') ? String(row.video_id).split(':').slice(1).join(':') : row.video_id,
       video_url: row.video_url || `https://www.youtube.com/watch?v=${row.video_id}`,
-      thumbnail_url: row.thumbnail_url || `https://i.ytimg.com/vi/${row.video_id}/hqdefault.jpg`,
+      thumbnail_url: row.thumbnail_url || '',
       tags: safeJson(row.tags_json, [])
     })) });
   }
@@ -764,14 +763,14 @@ async function handle(request, env) {
     const title = cleanText(body?.title, 180);
     const thumbnail = cleanHttpUrl(body?.thumbnail_url, 1000);
     if (!parsed || !title) return json({ error: "valid_supported_video_url_and_title_required" }, 400);
-    if (!thumbnail || !(await isReachableImage(thumbnail))) return json({ error: "thumbnail_required_or_unavailable" }, 422);
+    if (thumbnail && !(await isReachableImage(thumbnail))) return json({ error: "thumbnail_unavailable" }, 422);
     const tags = Array.isArray(body?.tags) ? body.tags.map((v) => cleanText(v, 40)).filter(Boolean).slice(0, 20) : [];
     const media = {
       id: cleanText(body?.id, 80) || crypto.randomUUID(), ...parsed,
       title, partner: cleanText(body?.partner || "ButterflyGirl", 120),
       category: cleanText(body?.category || "Other", 60), date: cleanText(body?.date, 40),
       role: cleanText(body?.role, 100), description: cleanText(body?.description, 1200),
-      tags, thumbnail_url: thumbnail, sort_order: Number(body?.sort_order || 0), published: true,
+      tags, thumbnail_url: thumbnail || '', sort_order: Number(body?.sort_order || 0), published: true,
     };
     if (body?.id) {
       if (!['developer', 'admin', 'co_owner'].includes(String(actor.role || ''))) return json({ error: 'full_access_required_for_edit' }, 403);
@@ -867,7 +866,7 @@ async function handle(request, env) {
     try {
       if (pending.action === 'create') {
         const item = safeJson(pending.payload_json, {});
-        if (!item.video_id || !item.thumbnail_url) throw new Error('invalid_collaboration_payload');
+        if (!item.video_id) throw new Error('invalid_collaboration_payload');
         const existingById = await env.DB.prepare("SELECT id, video_id FROM collaborations WHERE id=?").bind(item.id).first();
         if (existingById) {
           if (String(existingById.video_id) !== String(item.video_id)) throw new Error("collaboration_payload_mismatch");
@@ -875,7 +874,7 @@ async function handle(request, env) {
         } else {
           const existingByVideo = await env.DB.prepare("SELECT id FROM collaborations WHERE video_id=?").bind(item.video_id).first();
           if (existingByVideo) throw new Error("duplicate_video_exists");
-          if (!(await isReachableImage(item.thumbnail_url))) throw new Error('thumbnail_no_longer_available');
+          if (item.thumbnail_url && !(await isReachableImage(item.thumbnail_url))) throw new Error('thumbnail_no_longer_available');
           await env.DB.prepare(
             `INSERT INTO collaborations (id, video_id, platform, video_url, thumbnail_url, title, partner, category, date, role, description, tags_json, published, sort_order)
              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)`

@@ -39,12 +39,12 @@
     </section>
 
     <section class="section-block panel dashboard-page" id="collaborations" data-page="collaborations">
-      <div class="section-heading"><div><span class="eyebrow">CONTENT MANAGER</span><h2>إدارة Collaborations</h2><p>يدعم YouTube وInstagram وTikTok. يجب التحقق من صورة الغلاف قبل إرسال طلب الإضافة.</p></div></div>
+      <div class="section-heading"><div><span class="eyebrow">CONTENT MANAGER</span><h2>إدارة Collaborations</h2><p>يدعم YouTube وInstagram وTikTok. صورة الغلاف اختيارية ويمكن نشر الفيديو بدونها.</p></div></div>
       <form id="collab-form" class="form-grid">
         <input type="hidden" name="id" id="collab-id">
         <label class="wide">رابط الفيديو<input name="video_url" id="collab-url" required type="url" placeholder="YouTube / Instagram Reel / TikTok URL"></label>
-        <div class="youtube-preview wide" id="collab-preview" hidden><img id="collab-preview-image" alt="Video cover preview"><div><b id="collab-preview-title"></b><small id="collab-preview-author"></small><span id="collab-preview-status">جارٍ التحقق من الفيديو وصورة الغلاف…</span></div></div>
-        <label class="wide">رابط صورة الغلاف<input name="thumbnail_url" id="collab-thumbnail" type="url" placeholder="يُملأ تلقائيًا أو أضف رابط صورة HTTPS صالحًا"></label>
+        <div class="youtube-preview wide" id="collab-preview" hidden><img id="collab-preview-image" alt="Video cover preview"><div><b id="collab-preview-title"></b><small id="collab-preview-author"></small><span id="collab-preview-status">جارٍ التحقق من رابط الفيديو والغلاف إن توفر…</span></div></div>
+        <label class="wide">رابط صورة الغلاف<input name="thumbnail_url" id="collab-thumbnail" type="url" placeholder="اختياري — يُملأ تلقائيًا أو أضف رابط صورة HTTPS"></label>
         <label>عنوان الفيديو<input name="title" id="collab-title" required maxlength="180"></label>
         <label>الشريك / العلامة التجارية<input name="partner" id="collab-partner" value="ButterflyGirl"></label>
         <label>التصنيف<input name="category" id="collab-category" value="Other"></label>

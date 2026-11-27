@@ -47,9 +47,7 @@ def index():
                 video_url = str(item.get('video_url') or item.get('youtube_url') or '').strip()
                 video_id = str(item.get('provider_id') or item.get('video_id') or '').strip()
                 thumbnail_url = str(item.get('thumbnail_url') or '').strip()
-                if platform == 'youtube' and not thumbnail_url and re.fullmatch(r'[A-Za-z0-9_-]{11}', video_id):
-                    thumbnail_url = f'https://i.ytimg.com/vi/{video_id}/hqdefault.jpg'
-                if platform not in {'youtube', 'instagram', 'tiktok'} or not video_url or not thumbnail_url:
+                if platform not in {'youtube', 'instagram', 'tiktok'} or not video_url:
                     continue
                 latest_videos.append({
                     'platform': platform,
@@ -99,9 +97,7 @@ def collaborations():
             video_url = str(item.get('video_url') or item.get('youtube_url') or '').strip()
             video_id = str(item.get('provider_id') or item.get('video_id') or '').strip()
             thumbnail_url = str(item.get('thumbnail_url') or '').strip()
-            if platform == 'youtube' and not thumbnail_url and re.fullmatch(r'[A-Za-z0-9_-]{11}', video_id):
-                thumbnail_url = f'https://i.ytimg.com/vi/{video_id}/hqdefault.jpg'
-            if platform not in {'youtube', 'instagram', 'tiktok'} or not video_url or not thumbnail_url:
+            if platform not in {'youtube', 'instagram', 'tiktok'} or not video_url:
                 current_app.logger.warning('Skipping collaboration with incomplete media metadata')
                 continue
             videos.append({
