@@ -1,3 +1,16 @@
+
+[project]
+name = "butterflygirl"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "Flask>=3.0,<4",
+    "requests>=2.31,<3",
+    "python-dotenv>=1.0,<2",
+    "gunicorn>=22,<24",
+    "TikTokLive>=7.0.1,<8",
+]
+
 [tool.vercel.scripts]
 # Flask assets are served by Vercel's public CDN; regenerate them on every build.
 build = "python scripts/sync_static.py"
