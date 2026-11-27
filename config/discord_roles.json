@@ -1,0 +1,18 @@
+{
+  "discord": {
+    "server_id": "558736130690908161",
+    "roles": {
+      "admin": [
+        "484484921809698837"
+      ],
+      "co_owner": ["797781770724048906"],
+      "webmaster": [
+        "1575262265874055249"
+      ]
+    }
+  },
+  "developer": {
+    "discord_user_id": "764225385213853716",
+    "bypass_role_check": true
+  }
+}

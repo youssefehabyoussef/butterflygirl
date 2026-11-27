@@ -1,0 +1,19 @@
+name = "butterflygirl-admin-worker"
+main = "src/index.js"
+compatibility_date = "2026-11-09"
+workers_dev = true
+
+[vars]
+KICK_WEBHOOK_MAX_AGE_SECONDS = "600"
+GITHUB_OWNER = "youssefehabyoussef"
+GITHUB_REPO = "Butt3rflyGirl"
+GITHUB_BRANCH = "main"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "butterflygirl-admin-staging-db"
+database_id = "3e1aa318-e065-4048-9e4f-ea19b7ca6cc0"
+migrations_dir = "migrations"
+
+# Museum media is stored in a private GitHub repository and streamed through this Worker.
+# No Cloudflare R2 binding is required by the current implementation.

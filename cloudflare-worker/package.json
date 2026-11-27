@@ -1,0 +1,15 @@
+{
+  "name": "butterflygirl-admin-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "db:migrate:local": "wrangler d1 migrations apply butterflygirl-admin-staging-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply butterflygirl-admin-staging-db --remote",
+    "deploy": "wrangler deploy",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "wrangler": "^4.45.0"
+  }
+}

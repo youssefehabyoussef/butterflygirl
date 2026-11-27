@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#24143b"/><stop offset="1" stop-color="#100b1a"/>
+ </linearGradient>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+  <feGaussianBlur stdDeviation="5" result="b"/>
+  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+ </filter>
+</defs>
+<rect x="5" y="5" width="190" height="190" rx="42" fill="url(#bg)" stroke="#8b5cf6" stroke-width="5"/>
+<g filter="url(#glow)">
+ <path d="M100 91 C78 35 22 25 25 66 C28 105 72 111 100 94Z" fill="#b78aff" stroke="#e9d5ff" stroke-width="2"/>
+ <path d="M100 91 C122 35 178 25 175 66 C172 105 128 111 100 94Z" fill="#a855f7" stroke="#e9d5ff" stroke-width="2"/>
+ <path d="M98 99 C70 109 35 128 48 153 C61 174 90 143 98 99Z" fill="#7540c5" stroke="#c4b5fd" stroke-width="2"/>
+ <path d="M102 99 C130 109 165 128 152 153 C139 174 110 143 102 99Z" fill="#7540c5" stroke="#c4b5fd" stroke-width="2"/>
+ <path d="M100 75 C96 91 97 117 100 132 C103 117 104 91 100 75Z" fill="#fff7ff"/>
+ <path d="M98 77 Q84 48 77 47 M102 77 Q116 48 123 47" fill="none" stroke="#f5eaff" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="77" cy="47" r="3" fill="#fff"/>
+ <circle cx="123" cy="47" r="3" fill="#fff"/>
+</g></svg>

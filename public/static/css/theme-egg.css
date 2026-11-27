@@ -1,0 +1,209 @@
+/* Palette design variants: visual styling only. Content and functionality remain unchanged. */
+/* Hidden theme selector — activated by typing “palette”. */
+:root[data-theme="rose-garden"]{--bg-dark:#180b16;--bg-secondary:#25101f;--surface:rgba(57,27,48,.72);--surface-hover:rgba(80,38,65,.86);--surface-border:rgba(255,199,222,.18);--primary-purple:#f0a5c7;--bright-purple:#ffd0e5;--lavender:#fff0f7;--glow-purple:rgba(255,119,178,.24);--text-main:#fff8fc;--text-muted:#d6b1c4;--shadow-glow:0 18px 60px rgba(183,68,123,.16)}
+:root[data-theme="enchanted-forest"]{--bg-dark:#091610;--bg-secondary:#10251b;--surface:rgba(21,51,37,.72);--surface-hover:rgba(31,72,51,.86);--surface-border:rgba(185,244,202,.16);--primary-purple:#9ee6b5;--bright-purple:#c8ffd7;--lavender:#eaffef;--glow-purple:rgba(107,225,148,.2);--text-main:#f5fff7;--text-muted:#b1d0b9;--shadow-glow:0 18px 60px rgba(49,141,81,.16)}
+:root[data-theme="moonlit-ocean"]{--bg-dark:#07121f;--bg-secondary:#0d1d30;--surface:rgba(17,42,66,.74);--surface-hover:rgba(24,60,91,.87);--surface-border:rgba(174,224,255,.17);--primary-purple:#8dd9f5;--bright-purple:#c1edff;--lavender:#e9f9ff;--glow-purple:rgba(73,184,239,.22);--text-main:#f5fcff;--text-muted:#b0cadb;--shadow-glow:0 18px 60px rgba(44,133,184,.17)}
+:root[data-theme="midnight-spell"]{--bg-dark:#0b0b12;--bg-secondary:#15151f;--surface:rgba(30,29,43,.75);--surface-hover:rgba(47,45,65,.88);--surface-border:rgba(222,222,255,.17);--primary-purple:#c0c0ed;--bright-purple:#e5e5ff;--lavender:#f3f3ff;--glow-purple:rgba(166,160,255,.18);--text-main:#fafaff;--text-muted:#b8b8cc;--shadow-glow:0 18px 60px rgba(115,112,166,.14)}
+:root[data-theme="rose-garden"] body{background:radial-gradient(ellipse at 77% 7%,rgba(196,73,132,.2),transparent 35rem),radial-gradient(ellipse at 9% 39%,rgba(126,47,88,.15),transparent 32rem),#180b16}
+:root[data-theme="enchanted-forest"] body{background:radial-gradient(ellipse at 77% 7%,rgba(62,151,92,.2),transparent 35rem),radial-gradient(ellipse at 9% 39%,rgba(37,103,68,.15),transparent 32rem),#091610}
+:root[data-theme="moonlit-ocean"] body{background:radial-gradient(ellipse at 77% 7%,rgba(45,145,199,.2),transparent 35rem),radial-gradient(ellipse at 9% 39%,rgba(37,80,135,.16),transparent 32rem),#07121f}
+:root[data-theme="midnight-spell"] body{background:radial-gradient(ellipse at 77% 7%,rgba(100,99,161,.17),transparent 35rem),radial-gradient(ellipse at 9% 39%,rgba(69,68,105,.13),transparent 32rem),#0b0b12}
+.secret-theme-panel{width:100%;margin-top:18px;text-align:left}.secret-theme-intro{margin:0 0 14px;color:var(--text-muted);font-size:.9rem;line-height:1.65}.secret-theme-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.secret-theme-option{display:flex;align-items:center;gap:11px;min-width:0;padding:11px;border:1px solid var(--surface-border);border-radius:14px;background:rgba(255,255,255,.035);color:var(--text-main);text-align:left;cursor:pointer;transition:transform .18s,border-color .18s,background .18s}.secret-theme-option:hover{transform:translateY(-2px);border-color:var(--bright-purple);background:rgba(255,255,255,.07)}.secret-theme-option.is-selected{border-color:var(--bright-purple);background:rgba(190,160,255,.12);box-shadow:0 0 0 1px rgba(210,190,255,.08) inset}.secret-theme-option>span:nth-child(2){display:grid;gap:3px;min-width:0;flex:1}.secret-theme-option strong{font-size:.82rem}.secret-theme-option small{color:var(--text-muted);font-size:.7rem}.secret-theme-swatch{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:11px;font-size:1.1rem}
+.swatch-dreamy{background:linear-gradient(135deg,#e8d8ff,#8b68c6);color:#281a39}.swatch-rose{background:linear-gradient(135deg,#ffe0ed,#d66b9b);color:#48182f}.swatch-forest{background:linear-gradient(135deg,#d5ffdf,#4caa70);color:#10351f}.swatch-ocean{background:linear-gradient(135deg,#d6f6ff,#388fbe);color:#082d44}.swatch-midnight{background:linear-gradient(135deg,#f4f4ff,#72729e);color:#1b1b35}.secret-theme-check{opacity:0;color:var(--bright-purple);font-weight:900}.secret-theme-option.is-selected .secret-theme-check{opacity:1}.secret-theme-footnote{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:13px 0 0;color:var(--text-muted);font-size:.72rem}.secret-theme-footnote strong{color:var(--bright-purple)}
+@media(max-width:520px){.secret-theme-options{grid-template-columns:1fr}.secret-theme-option{padding:10px}}@media(prefers-reduced-motion:reduce){.secret-theme-option{transition:none}}
+:root[data-theme="rose-garden"] .site-nav,:root[data-theme="rose-garden"] .social-card,:root[data-theme="rose-garden"] .status-banner,:root[data-theme="rose-garden"] .about-card{border-color:rgba(255,199,222,.2)}
+:root[data-theme="enchanted-forest"] .site-nav,:root[data-theme="enchanted-forest"] .social-card,:root[data-theme="enchanted-forest"] .status-banner,:root[data-theme="enchanted-forest"] .about-card{border-color:rgba(185,244,202,.18)}
+:root[data-theme="moonlit-ocean"] .site-nav,:root[data-theme="moonlit-ocean"] .social-card,:root[data-theme="moonlit-ocean"] .status-banner,:root[data-theme="moonlit-ocean"] .about-card{border-color:rgba(174,224,255,.19)}
+:root[data-theme="midnight-spell"] .site-nav,:root[data-theme="midnight-spell"] .social-card,:root[data-theme="midnight-spell"] .status-banner,:root[data-theme="midnight-spell"] .about-card{border-color:rgba(222,222,255,.19)}
+:root[data-theme="rose-garden"] .section-kicker,:root[data-theme="rose-garden"] .mini-stat-soft strong,:root[data-theme="rose-garden"] .about-butterfly{color:#f0a5c7}
+:root[data-theme="enchanted-forest"] .section-kicker,:root[data-theme="enchanted-forest"] .mini-stat-soft strong,:root[data-theme="enchanted-forest"] .about-butterfly{color:#9ee6b5}
+:root[data-theme="moonlit-ocean"] .section-kicker,:root[data-theme="moonlit-ocean"] .mini-stat-soft strong,:root[data-theme="moonlit-ocean"] .about-butterfly{color:#8dd9f5}
+:root[data-theme="midnight-spell"] .section-kicker,:root[data-theme="midnight-spell"] .mini-stat-soft strong,:root[data-theme="midnight-spell"] .about-butterfly{color:#c0c0ed}
+
+
+/* Cyber Dream: neon night, restrained enough to keep the ButterflyGirl identity. */
+:root[data-theme="cyber-dream"]{
+ --bg-dark:#080b19;--bg-secondary:#10142a;
+ --surface:rgba(20,28,57,.78);--surface-hover:rgba(29,42,79,.9);
+ --surface-border:rgba(88,242,255,.2);--primary-purple:#ff78d2;
+ --bright-purple:#79f5ff;--lavender:#e9fdff;
+ --glow-purple:rgba(40,231,255,.22);--text-main:#f4fcff;
+ --text-muted:#a8bad9;--shadow-glow:0 18px 60px rgba(30,211,255,.13)
+}
+:root[data-theme="cyber-dream"] body{
+ background:radial-gradient(ellipse at 78% 7%,rgba(255,58,188,.18),transparent 35rem),
+ radial-gradient(ellipse at 12% 40%,rgba(0,220,255,.17),transparent 32rem),#080b19
+}
+:root[data-theme="cyber-dream"] body::before{
+ opacity:.22;background-image:linear-gradient(rgba(74,236,255,.07) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(74,236,255,.07) 1px,transparent 1px);
+ background-size:38px 38px;mask-image:linear-gradient(to bottom,#000,transparent 82%)
+}
+:root[data-theme="cyber-dream"] .site-nav,
+:root[data-theme="cyber-dream"] .social-card,
+:root[data-theme="cyber-dream"] .status-banner,
+:root[data-theme="cyber-dream"] .about-card{
+ border-color:rgba(95,237,255,.23);
+ box-shadow:0 0 26px rgba(0,218,255,.035),inset 0 0 24px rgba(255,75,199,.025)
+}
+:root[data-theme="cyber-dream"] .hero-copy h1 span{
+ background:linear-gradient(100deg,#f5fdff,#79f5ff 48%,#ff78d2);
+ background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent
+}
+:root[data-theme="cyber-dream"] .eyebrow{border-color:rgba(121,245,255,.28);color:#a5faff;background:rgba(23,214,245,.07)}
+:root[data-theme="cyber-dream"] .eyebrow-line{background:#79f5ff;box-shadow:0 0 14px #79f5ff}
+:root[data-theme="cyber-dream"] .btn-primary{background:linear-gradient(120deg,#8cf8ff,#ff9ddd);color:#10152b;box-shadow:0 0 24px rgba(73,229,255,.15)}
+:root[data-theme="cyber-dream"] .nav-butterfly{background:linear-gradient(145deg,#b8fcff,#ff9ddd);box-shadow:0 0 25px rgba(78,232,255,.24)}
+:root[data-theme="cyber-dream"] .status-icon,:root[data-theme="cyber-dream"] .social-icon{
+ color:#a4faff;background:rgba(50,225,255,.09);border-color:rgba(95,237,255,.2)
+}
+:root[data-theme="cyber-dream"] .secret-theme-option.is-selected{border-color:#79f5ff;background:rgba(40,231,255,.1);box-shadow:0 0 20px rgba(40,231,255,.08) inset}
+:root[data-theme="cyber-dream"] .secret-theme-check,:root[data-theme="cyber-dream"] .secret-theme-footnote strong{color:#79f5ff}
+:root[data-theme="cyber-dream"] .swatch-cyber{background:linear-gradient(135deg,#79f5ff,#ff78d2);color:#10152b}
+:root[data-theme="cyber-dream"] .butterfly-stage{box-shadow:0 0 0 1px rgba(121,245,255,.28),0 25px 90px rgba(31,200,255,.18)}
+:root[data-theme="cyber-dream"] .hero-art::before{border-color:rgba(121,245,255,.24);box-shadow:inset 0 0 75px rgba(40,231,255,.06),0 0 100px rgba(255,78,204,.1)}
+:root[data-theme="cyber-dream"] .floating-pill{border-color:rgba(121,245,255,.23);color:#b9fbff}
+:root[data-theme="cyber-dream"] .magic-cursor{border-color:#79f5ff;box-shadow:0 0 22px rgba(121,245,255,.5)}
+@media(max-width:520px){:root[data-theme="cyber-dream"] body::before{background-size:30px 30px}}
+
+
+/* ============================================================
+   FULL DESIGN VARIANTS
+   Each Easter Egg changes composition, card geometry, hero art,
+   typography rhythm, and section layout — not only the palette.
+   ============================================================ */
+
+/* Shared layout transition, without delaying navigation or controls. */
+.site-nav,.hero-copy,.hero-art,.status-banner,.social-card,.about-card,
+.section-heading,.social-icon,.butterfly-stage,.floating-pill{
+ transition-property:background,border-color,box-shadow,border-radius,transform;
+ transition-duration:.35s;
+ transition-timing-function:cubic-bezier(.2,.75,.2,1);
+}
+
+/* Rose Garden — editorial, floral, soft pill cards, framed portrait. */
+:root[data-theme="rose-garden"] body{
+ background:
+ radial-gradient(ellipse at 80% 4%,rgba(255,160,196,.22),transparent 31rem),
+ radial-gradient(ellipse at 10% 52%,rgba(177,100,147,.16),transparent 34rem),#190d19
+}
+:root[data-theme="rose-garden"] .site-nav{border-radius:100px;background:rgba(40,19,35,.82);border-color:rgba(255,191,218,.25)}
+:root[data-theme="rose-garden"] .hero-section{grid-template-columns:1.08fr .92fr;gap:clamp(45px,7vw,100px)}
+:root[data-theme="rose-garden"] .hero-copy h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.055em;line-height:1.02}
+:root[data-theme="rose-garden"] .hero-copy h1 span{background:linear-gradient(110deg,#fff0f5,#ffb9d4 55%,#d68eb8);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+:root[data-theme="rose-garden"] .hero-art::before{width:88%;aspect-ratio:.84;border-radius:48% 48% 44% 44%;border:1px solid rgba(255,191,218,.42);transform:rotate(8deg)}
+:root[data-theme="rose-garden"] .hero-art::after{width:78%;aspect-ratio:.9;border-radius:48% 48% 44% 44%;border-style:solid;transform:rotate(-9deg)}
+:root[data-theme="rose-garden"] .butterfly-stage{width:min(70%,330px);border-radius:47% 47% 43% 43%;transform:rotate(3deg);background:linear-gradient(145deg,rgba(255,225,238,.85),rgba(214,139,183,.25))}
+:root[data-theme="rose-garden"] .channel-image{border-radius:47% 47% 43% 43%}
+:root[data-theme="rose-garden"] .channel-image-ring{border-radius:47% 47% 43% 43%}
+:root[data-theme="rose-garden"] .social-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+:root[data-theme="rose-garden"] .social-card{min-height:112px;border-radius:100px;padding:16px 20px;align-items:center;background:linear-gradient(110deg,rgba(75,37,61,.82),rgba(43,23,40,.86))}
+:root[data-theme="rose-garden"] .social-icon{border-radius:50%;background:rgba(255,174,208,.13)}
+:root[data-theme="rose-garden"] .status-banner{border-radius:35px 14px 35px 14px;background:linear-gradient(110deg,rgba(80,39,64,.9),rgba(38,21,37,.9))}
+:root[data-theme="rose-garden"] .about-card{border-radius:100px 24px 100px 24px;background:radial-gradient(circle at 12% 50%,rgba(235,143,187,.19),transparent 38%),rgba(40,21,37,.91)}
+:root[data-theme="rose-garden"] .btn{border-radius:100px}
+:root[data-theme="rose-garden"] .floating-pill{border-radius:14px 100px 100px 14px}
+
+/* Enchanted Forest — asymmetrical organic shapes, leafy panels, grounded layout. */
+:root[data-theme="enchanted-forest"] body{
+ background:radial-gradient(ellipse at 78% 7%,rgba(67,152,104,.22),transparent 34rem),
+ radial-gradient(ellipse at 6% 45%,rgba(42,109,77,.17),transparent 30rem),#09170f
+}
+:root[data-theme="enchanted-forest"] .site-nav{border-radius:14px 34px 14px 34px;background:rgba(12,34,23,.87);border-color:rgba(153,220,173,.22)}
+:root[data-theme="enchanted-forest"] .hero-section{grid-template-columns:1fr 1fr;gap:35px}
+:root[data-theme="enchanted-forest"] .hero-copy h1{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.055em;line-height:1.04}
+:root[data-theme="enchanted-forest"] .hero-art::before{width:82%;border-radius:44% 56% 62% 38% / 45% 39% 61% 55%;border-color:rgba(145,222,163,.35)}
+:root[data-theme="enchanted-forest"] .hero-art::after{width:72%;border-radius:60% 40% 45% 55% / 43% 59% 41% 57%;border-style:dashed}
+:root[data-theme="enchanted-forest"] .butterfly-stage{width:min(72%,340px);border-radius:43% 57% 62% 38% / 47% 42% 58% 53%;background:linear-gradient(145deg,rgba(202,255,211,.4),rgba(69,142,94,.22));box-shadow:0 0 0 1px rgba(192,255,204,.23),0 24px 75px rgba(36,125,67,.3)}
+:root[data-theme="enchanted-forest"] .channel-image,:root[data-theme="enchanted-forest"] .channel-image-ring{border-radius:43% 57% 62% 38% / 47% 42% 58% 53%}
+:root[data-theme="enchanted-forest"] .social-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+:root[data-theme="enchanted-forest"] .social-card{min-height:174px;flex-direction:column;justify-content:space-between;border-radius:12px 24px 12px 24px;background:linear-gradient(150deg,rgba(27,62,40,.82),rgba(12,35,23,.9))}
+:root[data-theme="enchanted-forest"] .social-icon{border-radius:12px 20px 12px 20px;background:rgba(127,210,145,.12)}
+:root[data-theme="enchanted-forest"] .status-banner{border-radius:14px 34px 14px 34px;background:linear-gradient(105deg,rgba(28,70,43,.78),rgba(12,34,23,.9))}
+:root[data-theme="enchanted-forest"] .about-card{border-radius:18px 48px 18px 48px;background:radial-gradient(circle at 15% 40%,rgba(85,164,102,.18),transparent 40%),rgba(11,32,21,.91)}
+:root[data-theme="enchanted-forest"] .btn{border-radius:12px 22px 12px 22px}
+:root[data-theme="enchanted-forest"] .floating-pill{border-radius:8px 18px 8px 18px}
+
+/* Moonlit Ocean — wide cinematic hero, horizontal stream cards, glass-water panels. */
+:root[data-theme="moonlit-ocean"] body{
+ background:radial-gradient(ellipse at 70% 2%,rgba(66,151,223,.24),transparent 37rem),
+ radial-gradient(ellipse at 12% 60%,rgba(37,174,191,.14),transparent 34rem),#071321
+}
+:root[data-theme="moonlit-ocean"] .site-nav{border-radius:18px;background:rgba(7,25,43,.76);border-color:rgba(142,219,255,.23);box-shadow:0 15px 60px rgba(0,70,125,.18)}
+:root[data-theme="moonlit-ocean"] .hero-section{grid-template-columns:1.15fr .85fr;min-height:680px;gap:24px}
+:root[data-theme="moonlit-ocean"] .hero-copy h1{font-size:clamp(3.5rem,6.2vw,5.7rem);letter-spacing:-.07em}
+:root[data-theme="moonlit-ocean"] .hero-art::before{width:96%;border-radius:46% 54% 40% 60%;border-color:rgba(125,222,255,.28);box-shadow:inset 0 0 80px rgba(64,195,255,.1),0 0 110px rgba(43,158,230,.15)}
+:root[data-theme="moonlit-ocean"] .hero-art::after{width:78%;border-radius:50%;border-style:solid;border-color:rgba(119,225,255,.26);transform:rotate(24deg) scaleY(.72)}
+:root[data-theme="moonlit-ocean"] .butterfly-stage{width:min(78%,380px);border-radius:32% 68% 56% 44% / 46% 41% 59% 54%;background:linear-gradient(145deg,rgba(203,245,255,.38),rgba(60,157,220,.17));box-shadow:0 0 0 1px rgba(149,229,255,.25),0 28px 100px rgba(0,113,184,.28)}
+:root[data-theme="moonlit-ocean"] .channel-image,:root[data-theme="moonlit-ocean"] .channel-image-ring{border-radius:32% 68% 56% 44% / 46% 41% 59% 54%}
+:root[data-theme="moonlit-ocean"] .social-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+:root[data-theme="moonlit-ocean"] .social-card{min-height:105px;border-radius:14px 26px 26px 14px;background:linear-gradient(110deg,rgba(16,53,79,.82),rgba(9,29,48,.88));align-items:center}
+:root[data-theme="moonlit-ocean"] .social-icon{border-radius:12px 20px 20px 12px;background:rgba(96,202,245,.12)}
+:root[data-theme="moonlit-ocean"] .status-banner{border-radius:28px;background:linear-gradient(100deg,rgba(18,65,94,.78),rgba(8,28,48,.92))}
+:root[data-theme="moonlit-ocean"] .about-card{border-radius:24px 60px 24px 60px;background:radial-gradient(circle at 15% 45%,rgba(51,158,212,.19),transparent 38%),rgba(7,26,44,.92)}
+:root[data-theme="moonlit-ocean"] .btn{border-radius:12px 22px 22px 22px}
+:root[data-theme="moonlit-ocean"] .floating-pill{border-radius:12px 24px 24px 12px}
+
+/* Midnight Spell — gothic editorial, framed avatar, hard edges and silver details. */
+:root[data-theme="midnight-spell"] body{
+ background:radial-gradient(ellipse at 50% 0%,rgba(135,127,189,.18),transparent 34rem),
+ radial-gradient(ellipse at 90% 55%,rgba(92,75,142,.12),transparent 30rem),#090910
+}
+:root[data-theme="midnight-spell"] .site-nav{border-radius:5px;background:rgba(15,15,25,.9);border-color:rgba(211,208,236,.25)}
+:root[data-theme="midnight-spell"] .hero-section{grid-template-columns:1fr .8fr;gap:clamp(35px,7vw,95px)}
+:root[data-theme="midnight-spell"] .hero-copy h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.04em;line-height:1.02}
+:root[data-theme="midnight-spell"] .hero-copy h1 span{background:linear-gradient(180deg,#fff,#c8c5e4 65%,#8e88bd);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+:root[data-theme="midnight-spell"] .hero-art::before{width:78%;border-radius:0;border:1px solid rgba(210,208,235,.45);transform:rotate(45deg) scale(.78)}
+:root[data-theme="midnight-spell"] .hero-art::after{width:88%;border-radius:0;border:1px solid rgba(210,208,235,.23);transform:rotate(45deg) scale(.7)}
+:root[data-theme="midnight-spell"] .butterfly-stage{width:min(68%,320px);border-radius:4px;padding:9px;transform:rotate(2deg);background:linear-gradient(145deg,rgba(222,219,245,.48),rgba(92,84,131,.13));box-shadow:0 0 0 1px rgba(223,221,245,.25),12px 18px 65px rgba(0,0,0,.45)}
+:root[data-theme="midnight-spell"] .channel-image,:root[data-theme="midnight-spell"] .channel-image-ring{border-radius:2px}
+:root[data-theme="midnight-spell"] .social-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+:root[data-theme="midnight-spell"] .social-card{min-height:96px;border-radius:4px;padding:14px;background:linear-gradient(100deg,rgba(39,38,54,.8),rgba(18,18,28,.9));align-items:center}
+:root[data-theme="midnight-spell"] .social-icon{border-radius:4px;background:rgba(208,206,233,.1);color:#dedcf5}
+:root[data-theme="midnight-spell"] .status-banner{border-radius:4px;border-left:2px solid #b9b6d8;background:rgba(25,24,37,.92)}
+:root[data-theme="midnight-spell"] .about-card{border-radius:4px;background:linear-gradient(115deg,rgba(39,37,53,.7),rgba(13,13,22,.95));border-color:rgba(212,209,237,.24)}
+:root[data-theme="midnight-spell"] .btn{border-radius:4px;letter-spacing:.04em;text-transform:uppercase}
+:root[data-theme="midnight-spell"] .floating-pill{border-radius:4px;border-color:rgba(214,211,238,.3);text-transform:uppercase}
+
+/* Cyber Dream — HUD panels, neon rails, angular cards, grid and scanline texture. */
+:root[data-theme="cyber-dream"] .site-nav{border-radius:9px 9px 9px 2px;background:rgba(7,11,26,.9);border-color:rgba(88,242,255,.32);box-shadow:0 0 30px rgba(0,218,255,.07)}
+:root[data-theme="cyber-dream"] .hero-section{grid-template-columns:1fr .92fr;gap:28px}
+:root[data-theme="cyber-dream"] .hero-copy h1{font-size:clamp(3.2rem,6.2vw,5.6rem);letter-spacing:-.07em;text-transform:uppercase;line-height:.96}
+:root[data-theme="cyber-dream"] .hero-copy h1 span{background:linear-gradient(100deg,#f5fdff,#79f5ff 45%,#ff78d2);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+:root[data-theme="cyber-dream"] .hero-art::before{width:78%;border-radius:18px;border:1px solid rgba(121,245,255,.5);transform:rotate(45deg) scale(.78)}
+:root[data-theme="cyber-dream"] .hero-art::after{width:92%;border-radius:18px;border:1px dashed rgba(255,120,210,.48);transform:rotate(45deg) scale(.67)}
+:root[data-theme="cyber-dream"] .butterfly-stage{width:min(68%,320px);border-radius:18px;padding:8px;transform:rotate(-3deg);background:linear-gradient(145deg,rgba(121,245,255,.36),rgba(255,120,210,.18));box-shadow:0 0 0 1px rgba(121,245,255,.45),0 0 45px rgba(40,231,255,.17)}
+:root[data-theme="cyber-dream"] .channel-image,:root[data-theme="cyber-dream"] .channel-image-ring{border-radius:12px}
+:root[data-theme="cyber-dream"] .social-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+:root[data-theme="cyber-dream"] .social-card{min-height:158px;border-radius:4px 15px 4px 15px;padding:15px;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,rgba(15,28,54,.9),rgba(8,12,29,.96));border-color:rgba(88,242,255,.22)}
+:root[data-theme="cyber-dream"] .social-card:nth-child(3n+2){border-top-color:rgba(255,120,210,.48)}
+:root[data-theme="cyber-dream"] .social-icon{border-radius:4px 12px 4px 12px;background:rgba(40,231,255,.1);color:#79f5ff}
+:root[data-theme="cyber-dream"] .status-banner{border-radius:4px 18px 4px 18px;background:linear-gradient(100deg,rgba(13,33,58,.94),rgba(11,13,30,.95));border-left:2px solid #79f5ff}
+:root[data-theme="cyber-dream"] .about-card{border-radius:4px 24px 4px 24px;background:linear-gradient(120deg,rgba(16,31,56,.92),rgba(8,12,27,.96));border-color:rgba(88,242,255,.25)}
+:root[data-theme="cyber-dream"] .btn{border-radius:4px 13px 4px 13px;text-transform:uppercase;letter-spacing:.035em}
+:root[data-theme="cyber-dream"] .floating-pill{border-radius:4px 12px 4px 12px;text-transform:uppercase}
+
+/* Dreamy Violet — keep the original rounded magical design as the default. */
+:root[data-theme="dreamy-violet"] .social-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+:root[data-theme="dreamy-violet"] .social-card{border-radius:21px}
+:root[data-theme="dreamy-violet"] .butterfly-stage,:root[data-theme="dreamy-violet"] .channel-image,:root[data-theme="dreamy-violet"] .channel-image-ring{border-radius:50%}
+
+/* Responsive design systems: avoid overly dense theme grids on tablets and phones. */
+@media(max-width:900px){
+ :root[data-theme="enchanted-forest"] .social-grid,:root[data-theme="cyber-dream"] .social-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :root[data-theme="enchanted-forest"] .hero-section,:root[data-theme="rose-garden"] .hero-section,:root[data-theme="moonlit-ocean"] .hero-section,:root[data-theme="midnight-spell"] .hero-section,:root[data-theme="cyber-dream"] .hero-section{grid-template-columns:1fr .8fr;gap:20px}
+}
+@media(max-width:620px){
+ :root[data-theme="rose-garden"] .social-grid,:root[data-theme="moonlit-ocean"] .social-grid,:root[data-theme="midnight-spell"] .social-grid,:root[data-theme="enchanted-forest"] .social-grid,:root[data-theme="cyber-dream"] .social-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :root[data-theme="rose-garden"] .hero-section,:root[data-theme="moonlit-ocean"] .hero-section,:root[data-theme="midnight-spell"] .hero-section,:root[data-theme="enchanted-forest"] .hero-section,:root[data-theme="cyber-dream"] .hero-section{display:flex;flex-direction:column;align-items:stretch}
+ :root[data-theme="rose-garden"] .butterfly-stage,:root[data-theme="moonlit-ocean"] .butterfly-stage,:root[data-theme="midnight-spell"] .butterfly-stage,:root[data-theme="enchanted-forest"] .butterfly-stage,:root[data-theme="cyber-dream"] .butterfly-stage{width:235px}
+ :root[data-theme="enchanted-forest"] .social-card,:root[data-theme="cyber-dream"] .social-card{min-height:135px}
+ :root[data-theme="rose-garden"] .about-card{border-radius:34px 16px 34px 16px}
+}
+
+/* Shared themed scrollbar across the homepage and secondary pages. */
+html{scrollbar-color:var(--primary-purple,#9b74c8) var(--bg-dark,#100b19);scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg-dark,#100b19)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--bright-purple,#d4b4f3),var(--primary-purple,#8b63b2));border:2px solid var(--bg-dark,#100b19);border-radius:99px}

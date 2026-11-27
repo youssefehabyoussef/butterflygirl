@@ -1,0 +1,64 @@
+@import url('variables.css');
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    background-color: var(--bg-dark);
+    font-family: var(--font-body);
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height:  1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    flex-direction: column;
+    overflow-x: hidden;
+    background: radial-gradient(circle at 50% 0%, #1c0d33 0%, var(--bg-dark) 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Theme-aware scrollbar: follows the active ButterflyGirl palette. */
+html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-purple) var(--bg-secondary);
+    scrollbar-gutter: stable;
+}
+
+html::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+}
+
+html::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+    border-left: 1px solid var(--surface-border);
+}
+
+html::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--bright-purple), var(--primary-purple));
+    border: 2px solid var(--bg-secondary);
+    border-radius: 999px;
+    min-height: 36px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+    background: var(--lavender);
+}
+
+html::-webkit-scrollbar-corner {
+    background: var(--bg-secondary);
+}

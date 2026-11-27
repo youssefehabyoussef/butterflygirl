@@ -1,0 +1,3 @@
+[tool.vercel.scripts]
+# Flask assets are served by Vercel's public CDN; regenerate them on every build.
+build = "python scripts/sync_static.py"
